@@ -20,7 +20,7 @@ pipeline {
 
         stage('Approval') {
             when {
-                branch 'master'
+                branch 'main'
             }
             steps {
                 input message: 'Approve Terraform Apply?',
@@ -30,7 +30,7 @@ pipeline {
 
         stage('Apply') {
             when {
-                branch 'master'
+                branch 'main'
             }
             steps {
                 sh 'terraform apply -auto-approve tfplan'
