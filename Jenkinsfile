@@ -20,7 +20,7 @@ pipeline {
 
         stage('Approval') {
             when {
-                branch 'main'
+                expression { env.GIT_BRANCH == 'origin/main' }
             }
             steps {
                 input message: 'Approve Terraform Apply?',
