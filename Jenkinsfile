@@ -30,7 +30,7 @@ pipeline {
 
         stage('Apply') {
             when {
-                branch 'main'
+                expression { env.GIT_BRANCH == 'origin/main' }
             }
             steps {
                 sh 'terraform apply -auto-approve tfplan'
