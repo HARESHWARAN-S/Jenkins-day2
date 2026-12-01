@@ -1,0 +1,31 @@
+trigger:
+  branches:
+    include:
+      - master
+      - feature/*
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+- stage: Init
+  jobs:
+  - job: Init
+    steps:
+    - script: terraform init
+
+- stage: Plan
+  dependsOn: Init
+  jobs:
+  - job: Plan
+    steps:
+    - script: terraform plan
+
+- stage: Apply
+  dependsOn: Plan
+  condition: eq(variables['Build.SourceBranch'], 'refs/heads/master')
+  jobs:
+  - job: Apply
+    steps:
+    - script: terraform init
+    - script: terraform apply -auto-approve
